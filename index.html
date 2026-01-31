@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine</title>
+    <link rel="stylesheet" href="css/valentine.css" />
+  </head>
+  <body>
+    <div id="valentineQuestion"><b>would you please be my valentine afiyah</b></div>
+    <button class="answerButton yes" onclick="location.href='thankyou.html'">Yes</button>
+    <button class="answerButton no" id="noButton">No</button>
+    <div id="noMessage" style="margin-top: 20px; font-size: 24px; min-height: 30px;"></div>
+    <br />
+    <img src="please.png" height="498px" width="150px" alt="cat asking question" class="responsive" />
+
+    <script>
+      const messages = [
+        "you bully",
+        "why do you do this",
+        "do you want me to cry",
+        "please don't hurt me",
+        "i'm sad now"
+      ];
+      let clickCount = 0;
+      document
+        .getElementById("noButton")
+        .addEventListener("click", function () {
+          var yesButton = document.querySelector(
+            'button[onclick*="thankyou.html"]'
+          );
+          var currentFontSize = parseInt(
+            window.getComputedStyle(yesButton).fontSize
+          );
+          yesButton.style.fontSize = currentFontSize + 10 + "px";
+          
+          // Display message
+          if (clickCount < messages.length) {
+            document.getElementById("noMessage").textContent = messages[clickCount];
+            clickCount++;
+          }
+        });
+    </script>
+  </body>
+</html>
